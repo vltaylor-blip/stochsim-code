@@ -1,0 +1,11 @@
+model stochsim()
+  J1: A + B -> C; k1*A*B
+  J2: C -> A + B; k2*C
+  J3: -> A; k3
+  A = 50
+  B = 30
+  C = 0
+  k1 = 0.01
+  k2 = 0.1
+  k3 = 1
+end

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StochSim</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+body{font-family:system-ui,sans-serif;max-width:960px;margin:1rem auto;padding:0 1rem}
+nav button{padding:.5rem 1rem;border:1px solid #888;background:#eee;cursor:pointer}
+nav button.on{background:#1f77b4;color:#fff}
+section{display:none;padding:1rem 0}section.on{display:block}
+textarea{width:100%;height:16rem;font-family:monospace}
+.err{color:#b00;font-weight:600;white-space:pre-wrap}.plot{height:420px}
+label{margin-right:1rem}table{border-collapse:collapse}td,th{border:1px solid #aaa;padding:.2rem .5rem}
+.pass{color:#080;font-weight:700}.fail{color:#b00;font-weight:700}
+</style></head><body>
+<h1>StochSim</h1>
+<nav id="tabs"></nav>
+<progress id="bar" max="1" value="0" hidden></progress> <button id="cancel">Cancel</button>
+
+<section id="model" class="on">
+  <select id="examples"><option value="">Load example…</option>
+    <option value="example">Example model</option><option value="v1">V1 model</option><option value="v2">V2 model</option></select>
+  <input type="file" id="file" accept=".txt"> <button id="check">Check model</button>
+  <textarea id="src" spellcheck="false"></textarea>
+  <div id="err" class="err"></div><div id="summary"></div>
+</section>
+
+<section id="single">
+  <label>End time <input id="tmax1" type="number" value="50" min="0" step="any"></label>
+  <label>Seed (optional) <input id="seed1" type="number" min="0"></label>
+  <button id="run1">Run once</button> <button id="csv1">Download CSV</button> <span id="seed1Used"></span>
+  <div id="checks1"></div><div id="plot1" class="plot"></div>
+</section>
+
+<section id="ensemble">
+  <label>N runs <input id="n2" type="number" value="200" min="1"></label>
+  <label>End time <input id="tmax2" type="number" value="50" min="0" step="any"></label>
+  <label>Grid spacing <input id="dt2" type="number" value="0.5" min="0.0001" step="any"></label>
+  <label>Seed (optional) <input id="seed2" type="number" min="0"></label>
+  <label><input id="overlay" type="checkbox"> Overlay 20 individual runs</label>
+  <button id="run2">Run ensemble</button> <button id="csv2">Download CSV</button> <span id="seed2Used"></span>
+  <div id="checks2"></div><div id="plot2" class="plot"></div>
+</section>
+
+<section id="export">
+  <button id="exp">Export Antimony</button> <button id="copy">Copy</button> <button id="dl">Download</button>
+  <textarea id="ant" readonly></textarea>
+</section>
+
+<section id="validation">
+  <p><button id="v1">Run V1</button> <button id="v2">Run V2</button> <button id="v3">Run V3</button></p>
+  <div id="vout"></div><div id="vplot" class="plot"></div><div id="vplot2" class="plot"></div>
+</section>
+
+<section id="help">
+  <h2>How to write a model</h2>
+  <p>One line per reaction: <code>A + B -> C; k1</code>. Optionally name it: <code>J1: A + B -> C; k1</code>.
+  Use <code>2 A</code> for two molecules. Leave a side empty for creation (<code>-> A; k4</code>) or removal (<code>D -> ; k5</code>).
+  At most two reactant molecules per reaction. Put <code>$</code> before a species (<code>$X -> A; k6</code>) to keep its amount fixed.</p>
+  <p>Then give every species a whole-number starting amount (<code>A = 100</code>) and every rate constant a value (<code>k1 = 0.001</code>).
+  Lines starting with <code>#</code> are comments. Click <b>Check model</b> to see any mistakes with their line numbers.</p>
+  <p>Typical workflow: Model → Check model → Single run or Ensemble → Download CSV.
+  Typing a number in the Seed box makes a run exactly repeatable.</p>
+</section>
+<script type="module" src="src/app.js"></script>
+</body></html>
